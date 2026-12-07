@@ -1,0 +1,5 @@
+# Généré par porter-harnais depuis .mcp.json : ne pas modifier à la main.
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["@playwright/mcp@latest"]
