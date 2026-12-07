@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Sinistre : index sur le contrat, pour lister les sinistres d'un contrat -->
+    <changeSet id="20250901-SIN-001-01" author="equipe-exemplia">
+        <createIndex tableName="SINISTRE" schemaName="dbo" indexName="IX_SINISTRE_CONTRAT">
+            <column name="SIN_CONTRAT_ID"/>
+        </createIndex>
+        <rollback>
+            <dropIndex tableName="SINISTRE" schemaName="dbo" indexName="IX_SINISTRE_CONTRAT"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

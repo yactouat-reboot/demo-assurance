@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Sinistre : date de déclaration, facultative (les sinistres existants n'en ont pas) -->
+    <changeSet id="20251110-SIN-002-01" author="equipe-exemplia" dbms="mssql">
+        <sqlFile path="sql/20251110-01-ddl-SINISTRE-declaration.sql" relativeToChangelogFile="true"/>
+        <rollback>
+            <sqlFile path="sql/rollback-20251110-01-ddl-SINISTRE-declaration.sql" relativeToChangelogFile="true"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

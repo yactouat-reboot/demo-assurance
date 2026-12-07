@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Devis : table des devis établis -->
+    <changeSet id="20250602-DEV-001-01" author="equipe-exemplia" dbms="mssql">
+        <sqlFile path="sql/20250602-01-ddl-DEVIS.sql" relativeToChangelogFile="true"/>
+        <rollback>
+            <sqlFile path="sql/rollback-20250602-01-ddl-DEVIS.sql" relativeToChangelogFile="true"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Référentiel des formules : table puis données (deux changesets, deux rollbacks) -->
+    <changeSet id="20251020-CONT-002-01" author="equipe-exemplia" dbms="mssql">
+        <sqlFile path="sql/20251020-01-ddl-REF_FORMULE.sql" relativeToChangelogFile="true"/>
+        <rollback>
+            <sqlFile path="sql/rollback-20251020-01-ddl-REF_FORMULE.sql" relativeToChangelogFile="true"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="20251020-CONT-002-02" author="equipe-exemplia" dbms="mssql">
+        <sqlFile path="sql/20251020-02-data-REF_FORMULE.sql" relativeToChangelogFile="true"/>
+        <rollback>
+            <sqlFile path="sql/rollback-20251020-02-data-REF_FORMULE.sql" relativeToChangelogFile="true"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,8 @@
+target/
+node_modules/
+front/dist/
+.idea/
+.vscode/
+*.iml
+carnet-de-bord.md
+databasechangelog.csv
