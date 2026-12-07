@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "bash .github/hooks/scripts/garde-terminal.sh",
+        "powershell": "& \"$env:ProgramFiles\\Git\\bin\\bash.exe\" .github/hooks/scripts/garde-terminal.sh",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
