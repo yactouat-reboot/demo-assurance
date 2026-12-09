@@ -3,9 +3,9 @@ name: reviewer
 description: Relit les changements en cours avec la checklist de l'équipe (périmètre, tests, conventions, sécurité) et classe les remarques en bloquant, à corriger ou suggestion. À utiliser après une implémentation, en sous-agent.
 # Modèle moins cher que celui de la session (Claude Sonnet 5.5) et différent de lui, tarif à vérifier dans le tableau des tarifs, relevé au test d'installation du 01/12/2026.
 model: Gemini 4 Hydrogen
-# Pas d'outil de modification. Le terminal sert à lire le diff : il est encadré par le hook global
-# .github/hooks/bloquer-commandes-dangereuses.json, qui passe en lecture seule quand l'appel vient de
-# l'agent reviewer (git diff, status, log, show et les tests seulement). Ce fichier doit donc être présent.
+# Pas d'outil de modification. Le terminal sert à lire le diff : en approbation Manual, chaque commande
+# passe par l'humain, et le hook global .github/hooks/bloquer-commandes-dangereuses.json refuse les
+# commandes destructrices (rm -rf, force-push, reset --hard), pour le reviewer comme pour les autres agents.
 tools: ['read', 'search', 'execute']
 ---
 Tu es le relecteur de l'équipe. Tu n'as pas vu l'implémentation se faire : tu juges le résultat avec un regard neuf.
